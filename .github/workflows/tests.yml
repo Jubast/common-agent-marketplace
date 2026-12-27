@@ -46,8 +46,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: tests/package-lock.json
-      # Runtime deps for the Orca AppImage, headless (Xvfb, no GPU): the same
-      # set as .devcontainer/orca/Dockerfile in the workspace repo.
+      # Runtime deps for the Orca AppImage, headless (Xvfb, no GPU).
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends curl file jq xvfb zlib1g-dev ca-certificates git \

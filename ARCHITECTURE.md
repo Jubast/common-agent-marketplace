@@ -67,13 +67,14 @@ See [docs/testing.md](docs/testing.md) and
 ## Dev environment
 
 - `.devcontainer/devcontainer.json` is the only config. Its features install
-  the herdr, `hc` (herdr-core) and Orca backends and the Claude Code, Codex and
-  Copilot CLIs, with this repo's `chief` and `conventional-changes` plugins.
+  the herdr and `hc` (herdr-core) backends, `orca-ide` for the Orca tests, and
+  the Claude Code, Codex and Copilot CLIs, with this repo's `chief` and
+  `conventional-changes` plugins.
   Its `Dockerfile` only adds an `apt-get` wrapper that lets features install
   under podman.
 - `scripts/setup.sh` (`postCreateCommand`) fixes volume ownership and `$HOME`
-  for SSH logins and sets up key-only SSH. `scripts/orca-serve.sh`
-  (`postStartCommand`) starts the Orca server, bound to `127.0.0.1:6768`.
+  for SSH logins and sets up key-only SSH.
+- The container runs no Orca server.
 - SSH is on host port 2253 (container 2222), public-key login only. Before
   creating the container, put your public key in `.devcontainer/authorized_keys`
   (gitignored); `setup.sh` installs it as `~/.ssh/authorized_keys`. The herdr
