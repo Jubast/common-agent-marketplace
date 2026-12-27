@@ -19,7 +19,6 @@ ROOT_OWNED_VOLUME_DIRS=(
   "$HOME/.codex"
   "$HOME/.copilot"
   "$HOME/.config/gh"
-  "$HOME/.config/orca"
   "$HOME/.history"
   "$HOME/workspaces"
 )

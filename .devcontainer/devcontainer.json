@@ -4,15 +4,14 @@
     "dockerfile": "./Dockerfile"
   },
   "remoteUser": "vscode",
-  "appPort": ["2253:2222", "127.0.0.1:6768:6768"],
+  "appPort": ["2253:2222"],
   "mounts": [
     "source=${localWorkspaceFolderBasename}-ssh-host-keys,target=/etc/ssh,type=volume",
     "source=${localWorkspaceFolderBasename}-claude-code-data,target=/home/vscode/.claude,type=volume",
     "source=${localWorkspaceFolderBasename}-codex-data,target=/home/vscode/.codex,type=volume",
     "source=${localWorkspaceFolderBasename}-copilot-data,target=/home/vscode/.copilot,type=volume",
     "source=${localWorkspaceFolderBasename}-gh-cli-data,target=/home/vscode/.config/gh,type=volume",
-    "source=${localWorkspaceFolderBasename}-history,target=/home/vscode/.history,type=volume",
-    "source=${localWorkspaceFolderBasename}-orca-config,target=/home/vscode/.config/orca,type=volume"
+    "source=${localWorkspaceFolderBasename}-history,target=/home/vscode/.history,type=volume"
   ],
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
@@ -44,11 +43,9 @@
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
     "DISABLE_AUTOUPDATER": "1",
-    "SHELL": "/bin/bash",
-    "ORCA_PAIRING_ADDRESS": "127.0.0.1"
+    "SHELL": "/bin/bash"
   },
   "workspaceMount": "source=${localWorkspaceFolder},target=/home/vscode/workspaces/${localWorkspaceFolderBasename},type=bind",
   "workspaceFolder": "/home/vscode/workspaces/${localWorkspaceFolderBasename}",
-  "postCreateCommand": "bash scripts/setup.sh",
-  "postStartCommand": "bash scripts/orca-serve.sh"
+  "postCreateCommand": "bash scripts/setup.sh"
 }
