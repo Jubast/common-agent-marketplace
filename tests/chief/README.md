@@ -31,7 +31,7 @@ call's reply (`fixtures/faulty/herdr`, a wrapper that otherwise runs the real
 herdr). Use `eventually` for anything asynchronous, never a bare `sleep`.
 `standin_never_ready` fails a spawn and shortens herdr's 30 s wait on the pane to 5 s
 (`CHIEF_HERDR_AGENT_START_TIMEOUT_MS`).
-Loading `lib/common` strips `HERDR_*`, `CHIEF_*` (except `CHIEF_TEST_*`) and
+Loading `lib/common` strips `HERDR_*`, `HC_*`, `ORCA_*`, `CHIEF_*` (except `CHIEF_TEST_*`) and
 `CLAUDE_PROJECT_DIR` from the environment and fixes the git identity.
 
 `tests/chief/ci/install-herdr.sh` installs the pinned herdr into
@@ -58,7 +58,7 @@ adds the login shell's `PATH` to its panes, so the stand-ins go first through
 the isolated `HOME`'s `.bashrc`, and a test checks in a pane that `claude`,
 `codex` and `copilot` resolve to them. Orca cannot see a stand-in's hooks, so
 each prompt it sends takes ~8 s; the file stays small (~5 min). It needs
-`tests/chief/ci/install-orca.sh` (or `orca-ide` on `PATH`) and Xvfb plus the
+`tests/chief/ci/install-orca.sh` (an `orca-ide` on `PATH` is not used) and Xvfb plus the
 Electron libraries listed in `.github/workflows/tests.yml`; without them the
 file skips, unless `CHIEF_TEST_REQUIRE_BACKENDS=1` makes that a failure. CI
 runs it as `chief-orca` (`run-tests.sh --only-orca`); the herdr job runs

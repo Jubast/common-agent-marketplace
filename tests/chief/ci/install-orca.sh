@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # install-orca.sh - installs the pinned Orca into tests/.cache/orca (extracted
 # AppImage; its CLI is tests/.cache/orca/squashfs-root/AppRun, which the suite
-# exposes as `orca-ide`). Used by CI and locally to match CI's Orca.
+# starts). Used by CI and locally to match CI's Orca.
 set -euo pipefail
 
 ORCA_VERSION=v1.4.200
