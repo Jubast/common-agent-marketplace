@@ -7,9 +7,9 @@ description: Name a branch with a conventional type prefix and a short kebab-cas
 
 ## Important Rules
 
-- One structure for every branch, human-authored or tool/automation-created. No exceptions.
+- Use this format for every branch, including ones created by tools or automation.
 - Name the outcome the commits build toward, not the mechanism.
-- NEVER use em dashes, spaces, uppercase, or underscores.
+- No em dashes, spaces, uppercase, or underscores.
 
 ## Format
 

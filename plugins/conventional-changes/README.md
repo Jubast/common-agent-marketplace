@@ -18,8 +18,7 @@ file.
   the title and a description from the project's or its bundled
   `templates/`, then files or updates it with the project's own tooling.
 - `skills/conventional-commits/` — analyzes the diff, groups related
-  files, and commits each group with a conventional commit message, then
-  offers to push and continue into `conventional-pull-requests`.
+  files, and commits each group with a conventional commit message.
 - `skills/conventional-branches/` — names the branch
   `<type>/<short-kebab-case-description>` using the conventional commit
   types, folding in the issue number when the work is tracked.
@@ -29,7 +28,7 @@ file.
   project's own tooling.
 - `skills/using-conventional-changes/` — a short trigger skill pointing
   at all of the above for their full procedures.
-- `hooks/` — the `SessionStart` hook, which force-injects
+- `hooks/` — the `SessionStart` hook, which force-injects the body of
   `skills/using-conventional-changes/SKILL.md` as `additionalContext` on
   every session start, so the guidance doesn't depend on the model
   choosing to read a skill file. Claude Code only, and only a native
