@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Injects using-conventional-changes's SKILL.md as additionalContext at every session start.
+# Injects the body of using-conventional-changes's SKILL.md as additionalContext at every session start.
 set -euo pipefail
 
 SKILL_FILE="${CLAUDE_PLUGIN_ROOT}/skills/using-conventional-changes/SKILL.md"
@@ -17,6 +17,6 @@ escape_for_json() {
   printf '%s' "$s"
 }
 
-escaped=$(escape_for_json "$(cat "$SKILL_FILE")")
-session_context="<EXTREMELY_IMPORTANT>\nYou MUST follow the 'using-conventional-changes' skill below:\n\n${escaped}\n</EXTREMELY_IMPORTANT>"
-printf '{"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' "$session_context"
+content=$(cat "$SKILL_FILE")
+body="${content#---*$'\n---\n\n'}" # without the frontmatter
+printf '{"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' "$(escape_for_json "$body")"
