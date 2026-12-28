@@ -10,15 +10,14 @@ _chief_orca_rc() {  # <home>
   printf '[ -f ~/.bashrc ] && . ~/.bashrc\n' > "$1/.bash_profile"
 }
 
-# _chief_orca_app - the Orca launcher: `orca-ide` on PATH, else the CI/local install.
-_chief_orca_app() {
-  command -v orca-ide || { [ -x "$REPO_ROOT/tests/.cache/orca/squashfs-root/AppRun" ] && echo "$REPO_ROOT/tests/.cache/orca/squashfs-root/AppRun"; }
-}
+# _chief_orca_app - the pinned Orca. Never `orca-ide` from PATH: an installed
+# launcher can export its own ORCA_USER_DATA_PATH, past the server's scrubbed env.
+_chief_orca_app() { echo "$REPO_ROOT/tests/.cache/orca/squashfs-root/AppRun"; }
 
 # chief_orca_require - skips the file without Orca and Xvfb, unless
 # CHIEF_TEST_REQUIRE_BACKENDS=1 (CI), where that is a failure.
 chief_orca_require() {
-  [ -n "$(_chief_orca_app)" ] && command -v Xvfb > /dev/null && return 0
+  [ -x "$(_chief_orca_app)" ] && command -v Xvfb > /dev/null && return 0
   [ "${CHIEF_TEST_REQUIRE_BACKENDS:-}" != 1 ] || { echo "orca/Xvfb missing but required" >&2; return 1; }
   skip "orca/Xvfb not installed (tests/chief/ci/install-orca.sh)"
 }
@@ -26,8 +25,9 @@ chief_orca_require() {
 # chief_orca_server - Xvfb plus `orca-ide serve` with own HOME/XDG/TMPDIR/port,
 # a scrubbed env and SHELL=bash. Exports HOME, XDG_CONFIG_HOME, TMPDIR, STANDIN_DIR and
 # PATH (with the `orca` CLI the server installs into its HOME) for the file.
+# Fails unless that CLI reaches this very server.
 chief_orca_server() {
-  local d i app
+  local d i app id
   app=$(_chief_orca_app)
   d=$(mktemp -d "${TMPDIR:-/tmp}/cho.XXXX")
   echo "$d" > "$BATS_FILE_TMPDIR/orca-dir"
@@ -48,7 +48,9 @@ chief_orca_server() {
   grep -q orca_server_ready "$d/serve.log" || { echo "orca serve did not come up" >&2; return 1; }
   export HOME="$d/home" XDG_CONFIG_HOME="$d/home/.config" TMPDIR="$d/tmp" STANDIN_DIR="$d/standin"
   PATH="$d/home/.local/bin:$PATH"
-  orca status --json 2>/dev/null | jq -e '.ok == true' > /dev/null
+  id=$(sed -n '/orca_server_ready/p' "$d/serve.log" | jq -r .runtimeId)
+  orca status --json 2>/dev/null | jq -e --arg id "$id" '.result.runtime.runtimeId == $id' > /dev/null \
+    || { echo "the orca CLI does not reach the server started here" >&2; return 1; }
 }
 
 # _chief_orca_pids <dir> - every process running in <dir>: the server and its

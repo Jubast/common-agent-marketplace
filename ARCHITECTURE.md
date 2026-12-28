@@ -67,7 +67,7 @@ See [docs/testing.md](docs/testing.md) and
 ## Dev environment
 
 - `.devcontainer/devcontainer.json` is the only config. Its features install
-  the herdr and `hc` (herdr-core) backends, `orca-ide` for the Orca tests, and
+  the herdr and `hc` (herdr-core) backends, `orca-ide`, and
   the Claude Code, Codex and Copilot CLIs, with this repo's `chief` and
   `conventional-changes` plugins.
   Its `Dockerfile` only adds an `apt-get` wrapper that lets features install
