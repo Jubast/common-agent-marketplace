@@ -2,9 +2,10 @@
 
 Files or updates the issue/task the work is tracked against, names the
 branch, commits changes using micro commits with conventional commit
-messages, then creates or updates a pull/merge request with a
-conventional-commit-style title and structured body — the four skills are
-used back to back in one workflow, so they ship as a single plugin.
+messages, creates or updates a pull/merge request with a
+conventional-commit-style title and structured body, and writes reviews as
+Conventional Comments with a short verdict — the five skills cover one
+workflow, so they ship as a single plugin.
 Enforced via a `SessionStart` hook that force-injects a reminder to use
 them, so the guidance doesn't depend on the model choosing to read a skill
 file.
@@ -26,6 +27,8 @@ file.
   diff against the base branch, drafts a conventional-commit-style title
   and structured body, and creates or updates the PR/MR with the
   project's own tooling.
+- `skills/conventional-comments/` — writes a review of a PR/MR: labelled
+  comments at their lines, and a summary that opens with the verdict.
 - `skills/using-conventional-changes/` — a short trigger skill pointing
   at all of the above for their full procedures.
 - `hooks/` — the `SessionStart` hook, which force-injects the body of
@@ -49,6 +52,15 @@ diff from the gist revision above.
 as two separate plugins (each with its own trigger skill and
 `SessionStart` hook); they were merged here since one workflow uses both
 in sequence. See git history for the pre-merge structure.
+
+The labels and decorations in `skills/conventional-comments/SKILL.md` are
+those of [Conventional Comments](https://conventionalcomments.org/) by Paul
+Slaughter, licensed under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The descriptions
+are reworded. Departures from the source: the first line of a comment is bold
+as a whole, every comment except praise shows whether it blocks, and the
+advice to leave some praise in each review is dropped. The summary format is
+an addition.
 
 ## Using this plugin
 

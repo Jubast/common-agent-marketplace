@@ -48,9 +48,10 @@ copilot plugin install <plugin-name>
 - [`conventional-changes`](plugins/conventional-changes/) — files or
   updates the issue or work item the work is tracked against, names the
   branch, commits changes using micro commits with conventional commit
-  messages, then creates or updates a pull/merge request with a
-  conventional-commit-style title and structured body. A SessionStart hook
-  requires all four skills.
+  messages, creates or updates a pull/merge request with a
+  conventional-commit-style title and structured body, and writes reviews as
+  Conventional Comments with a short verdict. A SessionStart hook requires
+  all five skills.
 - [`chief`](plugins/chief/) — a lightweight supervisor for coding agents
   (Claude Code, Codex CLI, Copilot CLI): dispatches work to isolated
   builder/researcher/reviewer/brainstormer agents over the herdr, Orca or hc
