@@ -1,7 +1,7 @@
 {
   "name": "conventional-changes",
   "description": "Files or updates the issue or work item the work is tracked against, names the branch, commits changes using micro commits with conventional commit messages, creates or updates a pull/merge request with a conventional-commit-style title and structured body, and writes reviews as Conventional Comments with a short verdict. A SessionStart hook requires all five skills.",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "author": {
     "name": "Jubast",
     "email": "30406814+Jubast@users.noreply.github.com"
