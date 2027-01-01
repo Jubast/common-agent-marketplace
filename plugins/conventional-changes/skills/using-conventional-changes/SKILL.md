@@ -12,4 +12,4 @@ None of them carries AI attribution, even when the harness adds it by default.
 - Branch: `conventional-branches`
 - Commit: `conventional-commits`
 - Pull or merge request: `conventional-pull-requests`
-- Review of one: `conventional-comments`
+- Writing a review of one, not answering it: `conventional-comments`

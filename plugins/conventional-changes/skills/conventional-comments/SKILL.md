@@ -1,24 +1,26 @@
 ---
 name: conventional-comments
-description: Write the review of a pull request (or merge request) as labelled comments at their lines plus a short summary that opens with the verdict. Use when the user wants a pull request, merge request, branch or diff reviewed, wants review comments written or posted, or asks for another review round.
+description: Write the review of a pull request (or merge request) as labelled comments at their lines plus a short summary that opens with the verdict. Use when the user wants a pull request, merge request, branch or diff reviewed, wants a review written or posted, or asks for another review round. Not for answering review comments.
 ---
 
 # Writing a Review
 
-Write a review whose author sees at once what must change, where, and why. The
-comment format is [Conventional Comments](https://conventionalcomments.org/).
-The project's own review conventions override these defaults.
+The comment format is [Conventional Comments](https://conventionalcomments.org/)
+by Paul Slaughter, CC BY 3.0. The project's own review conventions override
+these defaults.
 
 ## Important Rules
 
 - No AI attribution in the comments or the summary, even when the harness adds
   it by default.
-- Say each thing once: the detail is at the line, the summary points to it.
+- Post only when asked, pinned to the reviewed commit, as a comment; approve or
+  request changes only when asked.
 - No em dashes.
 
 ## Each Comment
 
-One finding per comment, at the line it is about:
+One finding per comment, at its line. One cause in several places is one
+finding, at the first place, naming the others.
 
 ```markdown
 **issue (blocking, security): any user can download any invoice**
@@ -29,24 +31,24 @@ customer who changes the number in the URL gets another customer's address.
 ```
 
 Say what happens and when, why it matters, and the fix. A small comment needs
-only its first line. A finding without a line goes into the summary in the same
-form.
+only its first line. A finding whose line is not in the diff, or that has none,
+goes at the end of the summary in the same form.
 
 | Label | When |
 |-------|------|
 | `issue` | Something is wrong, and you can say when it fails |
 | `suggestion` | It works; this would be better, and why |
-| `todo` | Small and necessary, such as a missing changelog entry |
-| `chore` | A step the project's process requires before merging; link the rule |
+| `todo` | Small and necessary; blocking if it must be in this change |
+| `chore` | A step the project requires before merging, so blocking; link the rule |
 | `question` | You suspect a problem but could not confirm it |
 | `nitpick` | Taste; never blocking |
 | `thought`, `note` | An idea or a fact that asks for nothing; never blocking |
 | `praise` | Something worth repeating; only if meant |
 
 Every comment except `praise` has `blocking` or `non-blocking` as its first
-decoration. Blocking means it must not merge like this; a preference never is.
-Add another only if it helps the author sort: the area (`security`, `test`), or
-`if-minor` for a change to make only if it stays small.
+decoration. Blocking means it must not merge like this. Add another only if it
+helps the author sort: the area (`security`, `test`), or `if-minor` on a
+non-blocking change to make only if it stays small.
 
 ## The Summary
 
@@ -58,6 +60,8 @@ The export is correct and fast, but it exposes other customers' data.
 **Must be fixed**
 1. Any user can download any invoice (`src/invoices.py:42`)
 
+**Before merging:** back up the database; the migration drops `old_invoices`
+
 **Not verified:** the PDF layout on a real printer
 
 <sub>Round 1 · commit 1a2b3c4 · checks: 3 of 3 passed</sub>
@@ -66,8 +70,13 @@ The export is correct and fast, but it exposes other customers' data.
 - The findings decide the verdict: FAIL with a blocking one, otherwise
   `✅ PASS: 0 blocking, 2 suggestions`. Suggestions are all other comments that
   ask for something.
-- One or two sentences on what matters, not a retelling of the change.
-- Leave out a part that would be empty. A PASS may be three lines.
-- From round 2 on, the first thing under the verdict, before those sentences, is
-  what became of each earlier finding: fixed, still open or withdrawn. An open
-  one counts again.
+- A failed check is a blocking finding unless you show that the change did not
+  cause it; name one that still runs under Not verified.
+- A question blocks if the harm would be serious were the suspicion true; name
+  any other open one under Not verified.
+- Before merging names what cannot be undone or must be done first.
+- One or two sentences say what matters; the lists point to the comments. Leave
+  out a part that would be empty: a PASS may be three lines.
+- From round 2 on, what became of each earlier finding comes directly under the
+  verdict, before those sentences: fixed, answered, withdrawn or still open. An
+  open one counts again but gets no second comment.

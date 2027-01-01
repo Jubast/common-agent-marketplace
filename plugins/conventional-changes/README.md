@@ -57,8 +57,10 @@ The labels and decorations in `skills/conventional-comments/SKILL.md` are
 those of [Conventional Comments](https://conventionalcomments.org/) by Paul
 Slaughter, licensed under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The descriptions
-are reworded, and the rule that every comment shows whether it blocks and the
-summary format are additions.
+are reworded. Departures from the source: the first line of a comment is bold
+as a whole, every comment except praise shows whether it blocks, and the
+advice to leave some praise in each review is dropped. The summary format is
+an addition.
 
 ## Using this plugin
 
